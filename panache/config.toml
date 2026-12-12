@@ -15,9 +15,7 @@ r = "r-air"
 [linters]
 r = "jarl"
 
-# Formatter and linter commands receive the R fence as their final argument.
+# Panache sends R code to Air on stdin and uses its formatted stdout.
 [formatters.r-air]
-args = ["format", "{}"]
-
-[linters.jarl]
-args = ["check", "{}"]
+cmd = "r-air"
+args = ["format", "--stdin-file-path", "chunk.R"]
