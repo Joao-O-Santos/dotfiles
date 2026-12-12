@@ -2,7 +2,7 @@
   "default": "workhorse",
   "models": {
     "strongest": {
-      "model": "openai-codex/gpt-6.2-astra",
+      "model": "openai-codex/gpt-6.3-astra",
       "cost": "very-high; API: 100x workhorse, 10x strong, 5x stronger",
       "notes": "Use when stronger is unlikely to suffice: exceptional scientific reasoning, subtle cross-domain synthesis, or the most rigorous technical or scientific reviews."
     },
@@ -20,11 +20,6 @@
       "model": "openai-codex/gpt-6-luna",
       "cost": "very low; API: 1x baseline",
       "notes": "Default for routine, bounded implementation, inspection, testing, mechanical edits, and other focused high-volume work. Escalate to strong when the task requires substantial judgment or is too ambiguous or complex for workhorse."
-    },
-    "alt-strongest": {
-      "model": "github-copilot/kimi-k3",
-      "cost": "high",
-      "notes": "Use selectively as an independent second perspective on difficult reasoning or review, especially when model-family diversity may expose blind spots. Do not spend the tighter Copilot allowance on routine work."
     },
     "science-expensive": {
       "model": "github-copilot/claude-sonnet-5.5",
