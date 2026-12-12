@@ -204,7 +204,7 @@ bindsym $mod+r mode "resize"
 # ADDED: shortcuts, wallpaper, and swap escape with capslock key.
 # Browser shortcuts
 bindsym $mod+t exec zen-browser
-bindsym $mod+Print exec ffmpeg -f x11grab -i $DISPLAY -vframes 1 -strftime 1 "%H_%M_%S_screen.png"
+bindsym Print exec ffmpeg -f x11grab -i $DISPLAY -vframes 1 -strftime 1 "%H_%M_%S_screen.png"
 
 #set <CAPS_LOCK> as <ESC> and toggle between xkeybmaps
 exec setxkbmap -option caps:swapescape -layout 'us,pt' -variant 'altgr-intl,' -option 'grp:alt_shift_toggle'
