@@ -240,10 +240,11 @@ covers the proposed Weavon/LiteParse viewing pipeline and native
 DOCX/XLSX adapters. Keep that implementation and agent interface in
 pi-filler, not duplicated in dotfiles or a Pi Sych skill.
 
-Evaluate Weavon as a possible replacement for Pandoc in local
-conversion scripts only after checking existing APA tables, citations,
-templates and draft-checking behavior. Preserve existing conversion
-scripts until their relevant outputs and regressions are verified.
+Weavon has already replaced Pandoc in the user's working setup. Do
+not plan another migration or reinstall Pandoc by default. Check the
+tracked conversion scripts and configuration against the actual local
+setup; reconcile stale references where necessary, preserving APA
+tables, citations, templates and draft-checking behavior.
 Retain LibreOffice for native Office interoperability and visual
 checks where needed. No automatic dependency installation or agent
 package upgrade is part of this desktop trial.
