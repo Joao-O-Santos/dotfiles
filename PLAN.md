@@ -30,7 +30,7 @@ flowchart TD
     B --> H["Bash / Kitty / Neovim"]
     C --> H
     H --> I["CLI navigation / viu / terminal PDF viewer"]
-    B --> J["Existing PulseAudio / direct ALSA audio"]
+    B --> J["DAC / ALSA hardware volume; audio backend selectable"]
     C --> J
 ```
 
@@ -89,7 +89,8 @@ xdg-desktop-portal-gtk for FileChooser and a Niri-supported portal
 backend for ScreenCast (the GNOME portal is a candidate). Verify
 backend selection, session environment and PipeWire/WirePlumber
 rather than assuming an arbitrary portal will provide capture. Use
-PipeWire for video/screen capture, not as a reason to migrate audio.
+PipeWire for video/screen capture; evaluate audio migration separately
+against the requirements in section 7.
 
 Acceptance checks:
 
@@ -102,8 +103,8 @@ Acceptance checks:
   multi-monitor behavior are acceptable.
 - i3/Xorg can be restored using the retained configuration and, if
   needed, reinstallation of its packages.
-- Direct ALSA playback, existing PulseAudio behavior, DAC hardware
-  volume and microphone use remain unchanged.
+- Playback fidelity, default DAC routing, hardware volume control and
+  microphone use meet the requirements in section 7.
 
 ## 2. Terminal: replace Ghostty with Kitty
 
@@ -249,38 +250,39 @@ Retain LibreOffice for native Office interoperability and visual
 checks where needed. No automatic dependency installation or agent
 package upgrade is part of this desktop trial.
 
-## 7. Audio: preserve the existing stack
+## 7. Audio: preserve output behavior
 
-The display-server migration is independent of audio. The current
-user-described setup uses direct ALSA playback where appropriate,
-PulseAudio without unwanted software volume changes, and alsamixer
-for hardware-level control of the DAC. Preserve that behavior rather
-than replacing PulseAudio with PipeWire audio or redirecting ALSA.
+The current DAC has changed. All applications now use the selected
+sound card by default; the old device-specific dacmpv and dacradio
+aliases in the tracked shellrc are obsolete and need not be preserved
+(remove them when implementing the cleanup).
 
-The tracked shellrc has dacmpv and dacradio aliases targeting
-`alsa/iec958:CARD=AUDIO,DEV=0`. Preserve these and the actual device
-routing. The tracked i3/config still has pactl volume/mute bindings;
-check whether they are in use before porting them. Do not infer the
-live PulseAudio configuration from these files alone.
+The requirement is bit-perfect playback where the source and hardware
+permit it, and volume adjustment through the DAC's ALSA hardware
+controls (alsamixer), rather than unnecessary software attenuation.
+The existing PulseAudio/ALSA setup is a working baseline, not a
+mandatory architecture. PipeWire audio is acceptable if configured
+to meet the same requirements; it may simplify Wayland screen sharing.
 
-- Inspect current ALSA device/control identifiers, PulseAudio
-  configuration, sink volume/mute and sample-rate behavior before
-  changing anything. Record the working setup and preserve configs.
-- Keep existing PulseAudio and ALSA packages/configuration and
-  hardware volume control. Do not install pipewire-pulse or
-  pipewire-alsa as replacements merely to enable screen sharing.
-- Use PipeWire for screen capture and video as required by Niri.
-  If WirePlumber is needed, configure its supported video-only/non-audio
-  profiles so it does not take over ALSA audio devices; verify the
-  current upstream profile names and service configuration first.
-- Test browser calls, microphone, screen capture, direct DAC output,
-  hardware volume, and any desired shared audio separately. Direct
-  ALSA output may bypass application audio sharing; do not change
-  the DAC path silently to solve that. Avoid software attenuation
-  or unexpected resampling/routing changes.
+- Inspect the active DAC, ALSA PCM and mixer controls, default routing,
+  supported sample rates and formats before selecting a configuration.
+  Do not hard-code the previous DAC's device identifier.
+- Evaluate PipeWire/WirePlumber with the current DAC. Ensure output
+  follows the source sample rate and format where supported, with no
+  unwanted resampling, DSP or software gain. Verify rather than assume
+  that unity volume or a matching sample rate proves bit perfection.
+- Retain hardware volume control through alsamixer; check whether
+  software mixer controls or session policy interfere with it.
+- Bit-perfect exclusive playback and simultaneous mixed application
+  audio may have different requirements. If necessary, retain a direct
+  ALSA playback path for critical listening without device-specific
+  shell aliases.
+- Check browser calls, microphone, screen capture, normal playback
+  and DAC volume. Preserve the existing working audio configuration
+  until the proposed replacement meets the requirements.
 
-References: [Niri screencasting](https://github.com/niri-wm/niri/blob/main/docs/wiki/Screencasting.md),
-[ArchWiki WirePlumber](https://wiki.archlinux.org/title/WirePlumber).
+References: [ArchWiki PipeWire](https://wiki.archlinux.org/title/PipeWire),
+[WirePlumber](https://wiki.archlinux.org/title/WirePlumber).
 
 ## 8. Rollout and rollback
 
