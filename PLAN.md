@@ -12,22 +12,26 @@ if it is an actual usable project.
 Start with the desktop, where reverting is easy. Keep the laptop on the
 existing i3/Xorg stack for longer, particularly until browser screen
 sharing, touchpad behavior and external monitors have been checked.
-Do not remove the existing X11 session or alter shared startup paths
-just to experiment with Wayland.
+Preserve the existing X11 configuration and shared startup paths.
+Unused desktop packages may be uninstalled after the trial establishes
+that they are no longer needed; reinstalling them is an acceptable
+rollback. Keep the laptop's installed stack unchanged for now.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    A["Existing desktop / laptop configuration"] --> B["i3 / Xorg (retained)"]
+    A["Existing desktop / laptop configuration"] --> B["i3 / Xorg (configuration retained)"]
     A --> C["Niri / Wayland (desktop trial)"]
     C --> D["Supported XWayland integration"]
     C --> E["Desktop portals"]
     E --> F["GTK file picker"]
     E --> G["PipeWire screen sharing"]
-    B --> H["Bash / Ghostty / Neovim"]
+    B --> H["Bash / Kitty / Neovim"]
     C --> H
     H --> I["CLI navigation / viu / terminal PDF viewer"]
+    B --> J["Existing PulseAudio / direct ALSA audio"]
+    C --> J
 ```
 
 Keep program-native configuration directories and existing XDG
@@ -44,8 +48,9 @@ adjustable sizes are attractive for a terminal-centric workflow.
 It is not a recursive i3 layout engine.
 
 - Add a separate Niri configuration/session on the desktop.
-- Retain i3/Xorg as an immediately available session. No laptop
-  migration until the desktop trial has established a useful setup.
+- Retain the i3/Xorg configuration. Keep a working session during
+  initial testing; obsolete desktop packages can subsequently be
+  removed if they can be reinstalled. No laptop migration yet.
 - Reuse familiar i3 keybindings where practical, without fighting
   Niri's horizontal column / vertical workspace model.
 - Experiment with half- and full-width default columns, manual sizing
@@ -72,16 +77,19 @@ It is not a recursive i3 layout engine.
 Install only the needed components, using current Arch packages and
 upstream documentation rather than freezing a package list here.
 Evaluate Niri's supported XWayland integration (xwayland-satellite
-where appropriate), a small launcher (fuzzel is a candidate), lock
-screen/idle handling, notifications, clipboard and a minimal bar only
-where necessary. Reuse existing utilities when compatible.
+where appropriate), launcher, lock screen/idle handling, notifications
+and clipboard only where necessary. Reuse existing working utilities
+and replacements; do not change them merely because the compositor
+changes. The tracked i3 configuration disables its bar on the desktop;
+do not assume a bar is wanted.
 
 Keep the GTK file picker used by Firefox and other applications;
 a full GNOME or KDE desktop is not required. Configure
 xdg-desktop-portal-gtk for FileChooser and a Niri-supported portal
 backend for ScreenCast (the GNOME portal is a candidate). Verify
 backend selection, session environment and PipeWire/WirePlumber
-rather than assuming an arbitrary portal will provide capture.
+rather than assuming an arbitrary portal will provide capture. Use
+PipeWire for video/screen capture, not as a reason to migrate audio.
 
 Acceptance checks:
 
@@ -92,46 +100,61 @@ Acceptance checks:
 - GTK open/save dialogs work.
 - Clipboard, keyboard layout, display scaling, suspend/resume and
   multi-monitor behavior are acceptable.
-- The previous i3 session still starts without repair.
+- i3/Xorg can be restored using the retained configuration and, if
+  needed, reinstallation of its packages.
+- Direct ALSA playback, existing PulseAudio behavior, DAC hardware
+  volume and microphone use remain unchanged.
 
-## 2. Terminal
+## 2. Terminal: replace Ghostty with Kitty
 
-Keep Ghostty as the working baseline. Its Kitty graphics protocol and
-scrollback/reflow cover the important requirements. Extra tabs,
-multiplexing or built-in splits are not reasons to switch.
+Trial Kitty as the intended replacement, not a second permanent
+terminal. Keep the Ghostty configuration even if its package is
+uninstalled on the desktop. Do not evaluate Foot, Rio or Alacritty
+as part of this migration. Keep the laptop's working configuration
+and packages in place for now.
 
-The tracked ghostty/config.ghostty currently disables new-window
-working-directory inheritance and enables maximization. Experiment
-with enabling window-inherit-working-directory and verify Bash shell
-integration so a new OS terminal window starts in the current project
-directory. Consider disabling forced maximization for the Niri
-session if it interferes with compositor-managed sizing. Preserve
-existing theme, font and other preferences unless deliberately changed.
+The existing ghostty/config.ghostty correctly starts ordinary OS
+windows in home and disables working-directory inheritance. Preserve
+that distinction in Kitty:
 
-| Terminal | Reason to evaluate |
-| --- | --- |
-| Ghostty | Current baseline; fast output and Kitty graphics |
-| Kitty | Fast GPU terminal, native graphics and new-window CWD binding |
-| Foot | Low memory/startup overhead; Sixel rather than Kitty graphics |
-| Rio | Optional Rust GPU terminal; no need to change just for Rust |
-| Alacritty | Fast minimalist terminal, but no native pixel graphics |
+- Ordinary new terminals, including the compositor's launch binding,
+  start in the home directory, not the previously focused shell's CWD.
+- Provide a separate, deliberate shortcut for launching an OS window
+  in the current shell directory. This is occasional behavior, not
+  the default.
+- Keep an optional internal split that inherits the current directory
+  for temporary project work, if useful. Terminal tabs and complex
+  layouts are not otherwise required.
 
-Use comparable local measurements on the actual desktop: launch to
-first visible prompt, idle PSS, peak PSS/RSS during large output,
-throughput, typing/scroll responsiveness, resize/reflow, GPU overhead
-where measurable and repeated terminal-window startup. Record versions
-and settings. Do not treat different published workloads as a single
-ranking or assume GPU allocation is covered by RSS. Kitty development
-benchmarks do not necessarily represent its installed release.
+Candidate Kitty configuration (verify locally before adoption):
 
-Test image display and inline PDF rendering before selecting a
-replacement. Foot is a useful low-resource baseline, but its graphics
-protocol may exclude the chosen PDF viewer. Choose one ordinary
-terminal unless a second has a concrete purpose.
+```conf
+working_directory ~
+map ctrl+shift+n new_os_window
+map ctrl+alt+n new_os_window_with_cwd
+map ctrl+shift+enter launch --cwd=current --location=vsplit
+```
 
-Use Bash job control when appropriate: Ctrl-Z suspends; bg resumes
-in the background and fg in the foreground. An interactive Pi session
-is usually better kept in a separate compositor-managed terminal.
+The example keys are suggestions, not established preferences.
+Confirm the splits layout is enabled if using the split action.
+Keep shell integration's CWD reporting available. An ordinary
+compositor launch can explicitly pass `kitty --directory ~` through
+a shell or use an expanded home path. Do not globally enable CWD
+inheritance. Keep theme, Hermit font and scrollback/resizing behavior
+unless a specific change is wanted; let Niri control window sizing.
+
+Verify native Kitty graphics, inline PDF display and both launch
+behaviors. Compare startup, idle memory, throughput, scroll and
+resize responsiveness with the existing Ghostty baseline if useful.
+No comprehensive benchmark campaign or second terminal is required.
+After a satisfactory trial, remove Ghostty from the desktop if
+desired while retaining its config and reinstall instructions. Keep
+session-specific bindings functional and avoid breaking the laptop.
+
+References:
+[Kitty actions](https://sw.kovidgoyal.net/kitty/actions/),
+[launch](https://sw.kovidgoyal.net/kitty/launch/),
+[shell integration](https://sw.kovidgoyal.net/kitty/shell-integration/).
 
 ## 3. File navigation and inline document viewing
 
@@ -168,9 +191,11 @@ or additional history system is required.
 
 ## 5. Neovim: subtractive refactor
 
-The tracked nvim/init.vim declares eight plugins, and
+The tracked nvim/init.vim currently declares eight plugins, and
 nvim/lua/quarto_setup.lua adds guarded Quarto/Otter/R language-server
-integration. Much of this is no longer used or needed. Prefer
+integration. Much of this is no longer used or needed. Check the
+actual local setup before changing it; do not reinstall tooling that
+has already been replaced successfully. Prefer
 Neovim's built-in functionality, not a different editor merely to
 reduce plugin count.
 
@@ -223,16 +248,51 @@ Retain LibreOffice for native Office interoperability and visual
 checks where needed. No automatic dependency installation or agent
 package upgrade is part of this desktop trial.
 
-## 7. Rollout and rollback
+## 7. Audio: preserve the existing stack
+
+The display-server migration is independent of audio. The current
+user-described setup uses direct ALSA playback where appropriate,
+PulseAudio without unwanted software volume changes, and alsamixer
+for hardware-level control of the DAC. Preserve that behavior rather
+than replacing PulseAudio with PipeWire audio or redirecting ALSA.
+
+The tracked shellrc has dacmpv and dacradio aliases targeting
+`alsa/iec958:CARD=AUDIO,DEV=0`. Preserve these and the actual device
+routing. The tracked i3/config still has pactl volume/mute bindings;
+check whether they are in use before porting them. Do not infer the
+live PulseAudio configuration from these files alone.
+
+- Inspect current ALSA device/control identifiers, PulseAudio
+  configuration, sink volume/mute and sample-rate behavior before
+  changing anything. Record the working setup and preserve configs.
+- Keep existing PulseAudio and ALSA packages/configuration and
+  hardware volume control. Do not install pipewire-pulse or
+  pipewire-alsa as replacements merely to enable screen sharing.
+- Use PipeWire for screen capture and video as required by Niri.
+  If WirePlumber is needed, configure its supported video-only/non-audio
+  profiles so it does not take over ALSA audio devices; verify the
+  current upstream profile names and service configuration first.
+- Test browser calls, microphone, screen capture, direct DAC output,
+  hardware volume, and any desired shared audio separately. Direct
+  ALSA output may bypass application audio sharing; do not change
+  the DAC path silently to solve that. Avoid software attenuation
+  or unexpected resampling/routing changes.
+
+References: [Niri screencasting](https://github.com/niri-wm/niri/blob/main/docs/wiki/Screencasting.md),
+[ArchWiki WirePlumber](https://wiki.archlinux.org/title/WirePlumber).
+
+## 8. Rollout and rollback
 
 1. Inspect actual desktop package versions and session startup paths.
    Keep current i3/Xorg configuration and a recoverable session.
+   Inspect and preserve the existing audio stack.
 2. Install and start Niri as an additional desktop session. Add only
    the required native configuration and integration components.
 3. Exercise real application, screen-sharing and monitor workflows.
    Refine bindings and sizing rather than copying all i3 settings.
-4. Evaluate Ghostty CWD inheritance, terminal alternatives and inline
-   PDF viewers. Keep existing defaults until a candidate is useful.
+4. Replace Ghostty with Kitty on the desktop after confirming ordinary
+   home-directory launches and explicit current-directory launches.
+   Keep old configuration files; evaluate inline PDF viewers.
 5. Simplify Neovim independently, with explicit hard-wrap and syntax
    checks before replacing the current configuration.
 6. After a successful desktop trial, decide whether to test Niri on
@@ -240,9 +300,11 @@ package upgrade is part of this desktop trial.
 7. Update ARCHITECTURE.md to reflect implemented changes, document
    actual verification and remove this plan when completed.
 
-Keep changes in small reversible commits. Do not modify shared
-configuration in ways that break the existing laptop session. No
-hardware-specific setup should silently become a global default.
+Keep changes in small reversible commits. Retain configuration files
+for uninstalled software; reinstalling is a valid rollback. Do not
+modify shared configuration in ways that break the existing laptop
+session. No hardware-specific setup should silently become a global
+default.
 
 This plan records decisions and experiments only. It does not claim
 that installations, configuration edits or local benchmarks have
