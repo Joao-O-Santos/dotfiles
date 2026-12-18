@@ -55,7 +55,7 @@ repository root.
 **Utilities:**
 - `backup.sh` — Tar backup; refuses to replace an existing `bp.tar` or `bp.tar.xz`
 - `f.sh` — Find files by name pattern (ripgrep wrapper)
-- `o.sh` — Open PDFs in TDF, supported images in viu, and text in Neovim in the current terminal; open local HTML in the browser and delegate other files to xdg-open
+- `o.sh` — Open files with xdg-open
 - `pull_all.sh` — Pull all git repositories under `$HOME`
 - `update-all.sh` — Update Arch, R, and Pi in sequence
 
