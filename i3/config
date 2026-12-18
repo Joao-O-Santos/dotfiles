@@ -36,9 +36,8 @@ bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOU
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
 
-# CHANGED: expressely set `st` as the terminal with hermit font.
-# start a terminal
-bindsym $mod+Return exec ghostty
+# Start a terminal in the home directory.
+bindsym $mod+Return exec kitty --directory ~
 
 # kill focused window
 bindsym $mod+Shift+q kill
