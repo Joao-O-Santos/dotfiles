@@ -1,129 +1,102 @@
 " SPDX-License-Identifier: CC0-1.0
-" Loading Plugins
-" Notes: Trusted plugins go in /usr/share/nvim/plugged
-"        to update you must run `sudo nvim -u .config/nvim/init.vim`
-"        Plugins become available to all users + avoids cluttering $HOME
-"        Change directory in line below if this is not desirable to you
-call plug#begin('/usr/share/nvim/plugged')
-" for centered writing
-Plug 'junegunn/goyo.vim'
-" for automatic commenting and uncommenting of large code chunks
-Plug 'preservim/nerdcommenter', {'for': ['markdown', 'rmd', 'pandoc', 'c', 'r']}
-" for better indent with tab and align with spaces support
-Plug 'Thyrum/vim-stabs'
-" for working with markdown, RMarkdown, and Quarto
-Plug 'quarto-dev/quarto-nvim', {'for': ['markdown', 'quarto', 'rmd', 'pandoc']}
-Plug 'vim-pandoc/vim-pandoc', {'for': ['markdown', 'quarto', 'rmd', 'pandoc']}
-Plug 'vim-pandoc/vim-pandoc-syntax', {'for': ['markdown', 'quarto', 'rmd', 'pandoc']}
-Plug 'jmbuhr/otter.nvim', {'for': ['markdown', 'quarto', 'rmd', 'pandoc']}
-Plug 'nvim-treesitter/nvim-treesitter'
-"Finish loading plugins
-call plug#end()
-
-" Keep Quarto/R setup guarded so startup still works if a declared plugin is unavailable.
-lua << EOF
-pcall(require, 'quarto_setup')
-EOF
-
-" Goyo configuration
-let g:goyo_linenr=1
-let g:goyo_height='100%'
-
-" NERDCommenter configuration
-let g:NERDCreateDefaultMappings = 1
-let g:NERDSpaceDelims = 1
-
-" vim-pandoc configuration
-" Configure file formats for vim-pandoc to handle
-let g:pandoc#filetypes#handled = ["pandoc", "markdown"]
-" Let `#` be `#` no need to conceal or replace the character
-let g:pandoc#syntax#conceal#blacklist = ["atx"]
-" Use hard wraping
-let g:pandoc#formatting#mode = 'h'
-" Disabled foldcolumn (i.e., the fold level appearing on the left)
-" I did this because the value sometimes got stuck to the line number
-let g:pandoc#folding#fdc = 0
-
-" General aesthetics options
-set number
-set ruler
-set wrapscan
-set scrolloff=1
-set showmatch
-set clipboard=unnamed
+" Plugin-free configuration. R language-server support is optional.
+set number ruler wrapscan scrolloff=1 showmatch clipboard=unnamed
 set colorcolumn=72,80
-" Highlighs non-visible characters (taken from github.com/cfy/dotfiles)
 set list listchars=tab:>\ ,trail:-,eol:¬
-" Colorscheme (neovim 0.10 changed the default and is similar to pencil)
-set termguicolors
-set background=light
-
-" Dangerous defaults because I hate clutter
-set nobackup
-set noswapfile
-
-" 'C'-style centric defaults
-set autoindent " Only because smarttabs is on!
-set noexpandtab
-set tabstop=8
-set softtabstop=8
-set shiftwidth=8
-set textwidth=79
-
-" Trying to ensure formatoptions acts the way it should
+set termguicolors background=light
+set nobackup noswapfile
+set autoindent noexpandtab tabstop=8 softtabstop=8 shiftwidth=8 textwidth=79
 set formatoptions=tqn21j
-set formatoptions-=croql
-
-" Enable folding with the spacebar
-set foldmethod=syntax
-set foldlevel=99
-
-" Enabling thesaurus completion
+set foldmethod=syntax foldlevel=99
 set thesaurus=/usr/share/thesaurus/mthesaur.txt
 set complete+=s
 
-" Custom keys for recurrent functions
 map <F2> <Esc>:setlocal spell spelllang=pt_pt<CR>
 map <F3> <Esc>:setlocal spell spelllang=en_us<CR>
 map <F4> <Esc>:setlocal nospell<CR>
-map <F5> <Esc>:Goyo<CR>
-map <F6> <Esc>:setlocal background=dark <CR>
-map <F7> <Esc>:setlocal background=light <CR>
+map <F6> <Esc>:set background=dark<CR>
+map <F7> <Esc>:set background=light<CR>
 
-" For languages and file formats
-syntax on
-filetype on
+let g:markdown_fenced_languages = ['r']
+" Use our buffer-local mixed-language comment selection instead of the
+" runtime Rmd plugin's global CursorMoved handler.
+let g:rmd_dynamic_comments = 0
 filetype plugin on
-" Indent is off since we have the smarttab plugin
 filetype indent off
+syntax on
 
-" For C an C++ (uncomment if you don't default to 8char tabs and tw=79)
-autocmd FileType c,cpp,mk set nowrap "tabstop=8 softtabstop=8 shiftwidth=8
-                            "\ textwidth=79
+" R Markdown and Quarto prose needs HTML comments, but R chunks need #.
+function! s:RmdCommentString() abort
+  " Recompute only after an edit, not on every cursor movement.
+  if get(b:, 'rmd_comment_tick', -1) != b:changedtick
+    let l:states = []
+    let l:in_r = 0
+    let l:fence = ''
+    let l:yaml = getline(1) ==# '---'
+    let l:line_number = 0
+    for l:line in getline(1, '$')
+      let l:line_number += 1
+      if l:yaml
+        if l:line_number > 1 && l:line =~# '^\%(---\|\.\.\.\)\s*$'
+          let l:yaml = 0
+        endif
+      else
+        let l:marker = matchstr(l:line, '^ \{0,3}\zs\(`\{3,}\|\~\{3,}\)')
+        if !empty(l:marker)
+          if empty(l:fence)
+            let l:info = strpart(l:line, matchend(l:line, '^ \{0,3}\(`\{3,}\|\~\{3,}\)'))
+            " A backtick in the info string invalidates a backtick opener.
+            if l:marker[0] !=# '`' || l:info !~# '`'
+              let l:fence = l:marker
+              let l:in_r = l:info =~? '^\s*{\?r\%([},[:space:]]\|$\)'
+            endif
+          elseif l:marker[0] ==# l:fence[0] && strlen(l:marker) >= strlen(l:fence)
+                \ && l:line =~# '^ \{0,3}[`~]\+\s*$'
+            let l:fence = ''
+            let l:in_r = 0
+          endif
+        endif
+      endif
+      call add(l:states, l:in_r || l:yaml ? '# %s' : '<!-- %s -->')
+    endfor
+    let b:rmd_comment_states = l:states
+    let b:rmd_comment_tick = b:changedtick
+  endif
+  let &l:commentstring = b:rmd_comment_states[line('.') - 1]
+endfunction
 
-" For R
-"autocmd FileType r set foldmethod=indent " syntax folds seems broken
+augroup personal_filetypes
+  autocmd!
+  " Hard-wrap typed text, but do not automatically reflow existing paragraphs.
+  autocmd FileType * setlocal formatoptions=tqn21j noexpandtab tabstop=8 softtabstop=8 shiftwidth=8
+  " Built-in Markdown syntax includes R fences without requiring a parser.
+  autocmd FileType markdown lua vim.treesitter.stop(); vim.bo.syntax = 'markdown'
+  autocmd FileType c,cpp,mk setlocal nowrap
+  autocmd FileType markdown,rmd,quarto,pandoc,gitcommit setlocal textwidth=72 spell spelllang=en_us
+  autocmd FileType rmd,quarto call <SID>RmdCommentString()
+  autocmd CursorMoved,BufEnter *.Rmd,*.rmd,*.qmd call <SID>RmdCommentString()
+  autocmd FileType yaml setlocal expandtab tabstop=4 softtabstop=4 shiftwidth=4 textwidth=79
+  autocmd FileType mail setlocal textwidth=0 spell spelllang=pt_pt
+  autocmd BufRead,BufNewFile *.csv,*.qsf setlocal textwidth=0 colorcolumn=0
+augroup END
 
-" For Python (uncomment if using PEP8)
-"autocmd FileType python set expandtab tabstop=4 softtabstop=4 shiftwidth=4
-"                          \ textwidth=79
-
-" For markdown, RMarkdown, and quarto
-autocmd FileType markdown,rmd,quarto,pandoc set textwidth=72 encoding=utf-8
-                                       \ spell spelllang=en_us
-
-" For git commits
-autocmd FileType gitcommit set textwidth=72 spell spelllang=en_us
-
-" For YAML (which unfortunately requires spaces for identation)
-autocmd FileType yaml set expandtab tabstop=4 softtabstop=4  shiftwidth=4
-                        \ textwidth=79
-
-" For mail (comment out or change spelllang for your most used language)
-autocmd FileType mail set textwidth=0 spell spelllang=pt_pt
-
-" For .csv
-autocmd BufRead,BufNewFile *.csv set textwidth=0 colorcolumn=0
-
-" For qualtrics survey files (they are just jsons)
-autocmd BufRead,BufNewFile *.qsf set textwidth=0 colorcolumn=0
+lua << EOF
+local r_air = vim.fn.exepath('r-air')
+if r_air ~= '' and vim.lsp.config and vim.lsp.enable then
+  vim.lsp.config('r_air', {
+    cmd = { r_air, 'language-server' },
+    capabilities = vim.lsp.protocol.make_client_capabilities(),
+    filetypes = { 'r' },
+    root_markers = { '.git', 'DESCRIPTION', 'renv.lock', '_quarto.yml' },
+  })
+  vim.lsp.enable('r_air')
+end
+vim.api.nvim_create_autocmd('LspAttach', {
+  callback = function(event)
+    local opts = { buffer = event.buf, silent = true }
+    vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
+    vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
+    vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename, opts)
+  end,
+})
+EOF

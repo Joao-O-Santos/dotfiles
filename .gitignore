@@ -24,7 +24,13 @@ R/rsconnect
 !/R
 !/mimeapps.list
 !/applications/
+!/nvim/
+/nvim/*
 !/nvim/init.vim
+!/nvim/tests/
+/nvim/tests/*
+!/nvim/tests/behavior.sh
+!/nvim/tests/behavior.lua
 !/playlist.m3u
 !/profile
 !/scripts

@@ -8,8 +8,7 @@ usage() {
     cat <<'EOF'
 Usage: update-all.sh [--dry-run]
 
-Update Arch packages, R packages, Neovim plugins, and Pi.
-Neovim runs headlessly and waits for PlugUpdate to finish.
+Update Arch packages, R packages, and Pi.
 
 Options:
   --dry-run   Print the commands without running them.
@@ -37,20 +36,12 @@ while (($#)); do
     shift
 done
 
-config_home=${XDG_CONFIG_HOME:-$HOME/.config}
-nvim_config=$config_home/nvim/init.vim
-
-for command_name in yay R nvim pi sudo; do
+for command_name in yay R pi sudo; do
     if ! command -v "$command_name" >/dev/null 2>&1; then
         printf 'Required command not found: %s\n' "$command_name" >&2
         exit 127
     fi
 done
-
-if [[ ! -r $nvim_config ]]; then
-    printf 'Neovim config not found or unreadable: %s\n' "$nvim_config" >&2
-    exit 1
-fi
 
 if (( ! dry_run )) && [[ ! -t 0 || ! -t 1 ]]; then
     printf 'update-all.sh must run from an interactive terminal.\n' >&2
@@ -82,14 +73,6 @@ fi
 
 run_step 'Arch packages' yay -Syu
 run_step 'R packages' sudo R -e 'options(warn = 2); update.packages(ask = F, checkBuilt = TRUE, Ncpus = 8)'
-run_step 'Neovim plugins' \
-    sudo nvim --headless -u "$nvim_config" \
-    -c 'redir => g:plug_upgrade_output | silent PlugUpgrade | redir END' \
-    -c 'if g:plug_upgrade_output =~# "Error upgrading vim-plug" | echo g:plug_upgrade_output | cquit 1 | endif' \
-    -c 'PlugUpdate --sync' \
-    -c 'if search("^x ", "nw") > 0 | cquit 1 | endif' \
-    -c 'qa!'
-
 run_step 'Pi itself' sudo pi update
 run_step 'Pi extensions' pi update --extensions --no-approve
 

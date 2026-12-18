@@ -34,8 +34,8 @@ them directly.
   documentation.
 - Key files: `pi/settings.json`, `pi/AGENTS.md`,
   `pi/pi-sych/config.json`, and `pi/pi-sych/models.json`.
-- Pi Sych and Pi Auch are loaded from npm; credentials, installed packages,
-  and runtime state remain ignored.
+- Pi Sych and Pi Auch are loaded from Git-managed packages; credentials,
+  installed packages, and runtime state remain ignored.
 
 **`mcp/`:**
 - Purpose: Keep shared MCP server configuration separate from credentials.
@@ -43,10 +43,11 @@ them directly.
 - Key files: `mcp/mcp.json`, `mcp/README.md`.
 
 **`nvim/`:**
-- Purpose: Configure editing, Markdown/Quarto support, completion, and R LSP.
-- Contains: Vimscript, Lua modules, and headless startup tests.
-- Key files: `nvim/init.vim`, `nvim/lua/quarto_setup.lua`,
-  `nvim/tests/quarto-startup.sh`.
+- Purpose: Configure editing, Markdown/Quarto syntax, and standalone R LSP.
+  Embedded R language-server support in Quarto/R Markdown is not configured.
+- Contains: Plugin-free configuration and headless behavior tests.
+- Key files: `nvim/init.vim`, `nvim/tests/behavior.sh`,
+  `nvim/tests/behavior.lua`.
 
 **`pandoc/`:**
 - Purpose: Hold document-conversion assets.
@@ -65,7 +66,7 @@ them directly.
 **Shell entry points:** `profile` selects `shellrc`; `shellrc` establishes the
 interactive environment, aliases, and helper functions.
 
-**Pi supervisor:** `pi/settings.json` loads the npm Pi Sych and Pi Auch
+**Pi supervisor:** `pi/settings.json` loads the Git-managed Pi Sych and Pi Auch
 packages; `pi/AGENTS.md` provides supervisor policy;
 `pi/pi-sych/config.json` configures the workbench; and
 `pi/pi-sych/models.json` provides the user-ranked worker catalog.
@@ -78,7 +79,7 @@ Pandoc conversion; `pandoc/filters/apa-tables.lua` supplies DOCX table
 alignment and header styling.
 
 **Tests:** Run `scripts/test_scripts.sh` for shell utilities and
-`nvim/tests/quarto-startup.sh` for a headless Neovim startup check.
+`nvim/tests/behavior.sh` for headless Neovim editing and syntax checks.
 
 ## Naming Conventions
 

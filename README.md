@@ -11,7 +11,7 @@ My dotfiles for the programs I use. Updated continuously since 2022.
 | **i3** | `i3/config` | Window manager |
 | **shell** | `shellrc`, `profile` | Shell config (bash) |
 | **git/GnuPG** | `git/config`, `scripts/exclude`, `gnupg/gpg-agent.conf` | Version control with GTK pinentry and GPG-backed SSH |
-| **nvim** | `nvim/init.vim` | Text editor (vim-pandoc, quarto) |
+| **nvim** | `nvim/init.vim` | Plugin-free text editor with Markdown, Quarto and R support |
 | **pandoc** | `pandoc/docx/word/styles.xml` | Document conversion |
 | **R** | `R/Rprofile` | Statistics (browser, packages) |
 | **mutt** | `mutt/muttrc` | Mail client |
@@ -38,8 +38,8 @@ Standalone scripts live in the `scripts/` directory and are added to
 repository root.
 
 **Converters:**
-- `convert.sh` — Pandoc wrapper for Markdown, HTML, and DOCX output; it uses
-  the user's Pandoc configuration and installed custom styles by default
+- `convert.sh` — Pandoc wrapper for Markdown, HTML, and DOCX output; DOCX
+  conversion applies the repository's APA table filter
 
 **Literature tools (~/lit):**
 - `litsearch.sh` — Read-only search of the v2 literature database
@@ -55,13 +55,13 @@ repository root.
 - `f.sh` — Find files by name pattern (ripgrep wrapper)
 - `o.sh` — Open files with xdg-open
 - `pull_all.sh` — Pull all git repositories under `$HOME`
-- `update-all.sh` — Update Arch, R, Neovim plugins, and Pi in sequence
+- `update-all.sh` — Update Arch, R, and Pi in sequence
 
 **Tests:**
 - `test_scripts.sh` — Run the script regression suites
 - `test_*.sh` — Focused tests for the utilities, converters, and shell setup;
   literature search tests use a temporary database
-- `nvim/tests/quarto-startup.sh` — Headless Neovim startup check
+- `nvim/tests/behavior.sh` — Headless Neovim editing and syntax checks
 
 To run the complete update sequence:
 
@@ -71,8 +71,8 @@ update-all.sh
 
 Use `update-all.sh --dry-run` to inspect the commands first. Generic global npm
 packages are intentionally not updated here: this installation contains both
-pacman-owned Node packages and Pi's separately managed global installation. The Neovim step runs `PlugUpgrade` followed by a synchronous `PlugUpdate`
-and exits automatically after checking for plugin failures.
+pacman-owned Node packages and Pi's separately managed global installation.
+Neovim uses no external plugins in this configuration.
 
 ## Literature Library
 
