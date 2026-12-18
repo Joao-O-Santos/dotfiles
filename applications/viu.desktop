@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=viu (Kitty)
+GenericName=Image Viewer
+Comment=View images in the terminal
+Exec=kitty --class=viu viu --name %f
+TryExec=viu
+Terminal=false
+Type=Application
+Categories=Graphics;Viewer;
+MimeType=image/jpeg;image/png;image/gif;image/webp;image/tiff;image/bmp;image/x-icon;image/vnd.microsoft.icon;
+StartupNotify=false

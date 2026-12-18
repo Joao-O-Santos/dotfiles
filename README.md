@@ -21,6 +21,7 @@ My dotfiles for the programs I use. Updated continuously since 2022.
 | **xorg** | `xorg/xinitrc` | X11 init |
 | **wallpapers** | `wallpapers/` | Desktop backgrounds |
 | **pi** | `pi/*` | Pi Sych supervisor overlay, Pi Auch quota display, skills, and workbench preferences |
+| **applications** | `applications/*.desktop` | Custom Kitty-backed file viewers and editor launchers |
 | **scripts** | `scripts/` | Utilities and regression tests |
 
 Pi Sych is the active workbench. Prior OpenCode configuration is no longer
@@ -55,7 +56,7 @@ repository root.
 **Utilities:**
 - `backup.sh` — Tar backup; refuses to replace an existing `bp.tar` or `bp.tar.xz`
 - `f.sh` — Find files by name pattern (ripgrep wrapper)
-- `o.sh` — Open files with xdg-open
+- `o.sh` — Open PDFs in TDF, images in viu, and text files in Neovim in the current terminal; send HTML to Zen and other files to xdg-open
 - `pull_all.sh` — Pull all git repositories under `$HOME`
 - `update-all.sh` — Update Arch, R, and Pi in sequence
 

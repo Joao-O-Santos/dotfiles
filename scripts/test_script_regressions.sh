@@ -30,6 +30,35 @@ printf 'TODO: outside\n' > "$tmp/draft"
 "$scripts/chkdrft.sh" "$tmp/draft" > "$tmp/out"
 grep -q '^No unaddressed comments' "$tmp/out" || fail 'outside TODO reduces comments'
 
+mkdir "$tmp/bin"
+for app in tdf viu nvim xdg-open; do
+    cat > "$tmp/bin/$app" <<EOF
+#!/bin/sh
+printf '$app %s\\n' "\$*" >> "\$O_LOG"
+EOF
+    chmod +x "$tmp/bin/$app"
+done
+printf '%%PDF-1.4\n' > "$tmp/report with spaces.PDF"
+printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVQIHWP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC' | base64 -d > "$tmp/image with spaces.png"
+printf 'plain text\n' > "$tmp/notes with spaces.txt"
+printf '<!doctype html><title>Test</title>\n' > "$tmp/page with spaces.html"
+PATH="$tmp/bin:$PATH" O_LOG="$tmp/open.log" "$scripts/o.sh" \
+    "$tmp/report with spaces.PDF" "$tmp/image with spaces.png" \
+    "$tmp/notes with spaces.txt" "$tmp/page with spaces.html"
+grep -Fqx "tdf --fullscreen $tmp/report with spaces.PDF" "$tmp/open.log" || fail 'o did not open PDF via TDF in current terminal'
+grep -Fqx "viu --name $tmp/image with spaces.png" "$tmp/open.log" || fail 'o did not open image via viu in current terminal'
+grep -Fqx "nvim -- $tmp/notes with spaces.txt" "$tmp/open.log" || fail 'o did not open text via Neovim in current terminal'
+for attempt in 1 2 3 4 5; do
+    grep -Fqx "xdg-open $tmp/page with spaces.html" "$tmp/open.log" && break
+    sleep 0.1
+done
+grep -Fqx "xdg-open $tmp/page with spaces.html" "$tmp/open.log" || fail 'o did not open local HTML in the browser'
+if grep -Fq "xdg-open $tmp/report with spaces.PDF" "$tmp/open.log" || \
+   grep -Fq "xdg-open $tmp/image with spaces.png" "$tmp/open.log" || \
+   grep -Fq "xdg-open $tmp/notes with spaces.txt" "$tmp/open.log"; then
+    fail 'o delegated a terminal-friendly file to xdg-open'
+fi
+
 cat > "$tmp/doc" <<'EOF'
 # First
 Text with #not-a-heading. Second sentence.

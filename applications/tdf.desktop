@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=TDF (Kitty)
+GenericName=PDF Viewer
+Comment=Read PDF files in a terminal
+Exec=kitty --class=tdf tdf --fullscreen %f
+TryExec=tdf
+Terminal=false
+Type=Application
+Categories=Office;Viewer;
+MimeType=application/pdf;
+StartupNotify=false

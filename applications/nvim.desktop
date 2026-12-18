@@ -1,9 +1,9 @@
 [Desktop Entry]
-Name=Neovim (Ghostty)
+Name=Neovim (Kitty)
 Comment=Edit text files in Neovim
-Exec=ghostty -e nvim -- %f
+Exec=kitty nvim -- %f
 Terminal=false
 Type=Application
 Categories=Utility;TextEditor;
-MimeType=text/plain;text/markdown;
+MimeType=text/plain;text/markdown;text/css;text/csv;text/xml;image/svg+xml;application/xml;application/json;application/javascript;
 NoDisplay=true
