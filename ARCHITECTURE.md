@@ -35,8 +35,9 @@ application-native configuration, and a Pi Sych supervisor overlay.
 - Screenshot files go directly into the home directory with a timestamped
   filename. Playback volume and mute keys target the CX31993 DAC's ALSA PCM
   controls; microphone mute uses the PulseAudio-compatible interface. GTK
-  pinentry dialogs float over tiled applications. Screen-sharing portal
-  integration is awaiting the GNOME portal backend package and a live Zen test.
+  pinentry dialogs float over tiled applications. Niri selects the GNOME
+  screen-casting portal backend while GTK remains available for file picking;
+  the backend is installed and active, pending a live Zen share test.
 
 **Application configuration:**
 - Purpose: Configure terminal, browser, mail, Git, R, Neovim, Pandoc, and
