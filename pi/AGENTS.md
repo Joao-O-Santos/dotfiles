@@ -6,7 +6,9 @@ For professional background, teaching experience, publications, and projects, co
 
 For close voice matching, use a comparable passage from the current project and follow its style guidance. Adapt the underlying style to idiomatic English when needed. Keep unpublished examples private and use them as style references only.
 
-For machine-specific work, read `~/.config/pi/STACK.md`.
+Do not use `sudo` on my behalf. When privileged commands are necessary, provide them for me to run.
+
+For machine-specific work, read `~/.config/pi/STACK.md`. Plannotator is an independently installed Pi extension for human review, not a Pi Sych workflow controller. Its data directory is set by `PLANNOTATOR_DATA_DIR`; preserve existing review data. Its plan mode is not a security boundary: do not assume Bash or other extension tools are blocked.
 
 <!-- plannotator-inbox:start v14 · added by Plannotator. Remove it in the Inbox's Settings or with `plannotator uninstall` -->
 ## Plannotator Inbox
@@ -27,4 +29,6 @@ In a `:::question` block, keep the choices in their natural order and never move
 
 The person's own rules for how you work with them and use the Plannotator Inbox. They come from the person, so where they differ from the lines above (being proactive included), follow these. When one lets you skip a question, act, and say which rule you followed:
 Avoid installing applications into hidden home-directory paths; prefer system-wide packages where available.
+For Pi Sych test fixtures, use realistic material, including actual conversations, paths and tool output when useful; check for and remove secrets rather than stripping the context.
+When I explicitly ask to tag and push a Pi Sych release, carry out its configured npm publishing pipeline without asking again whether to publish.
 <!-- plannotator-inbox:end -->

@@ -7,6 +7,7 @@
 ├── R/                    # R startup configuration
 ├── LICENSES/             # License texts for tracked material
 ├── environment.d/        # Session environment configuration
+├── applications/         # Custom desktop launchers and MIME handlers
 ├── kitty/                # Primary terminal configuration
 ├── ghostty/              # Retained terminal fallback configuration
 ├── git/                  # Git configuration
@@ -36,8 +37,9 @@ them directly.
   documentation.
 - Key files: `pi/settings.json`, `pi/AGENTS.md`,
   `pi/pi-sych/config.json`, and `pi/pi-sych/models.json`.
-- Pi Sych and Pi Auch are loaded from Git-managed packages; credentials,
-  installed packages, and runtime state remain ignored.
+- In-house packages, including Pi Sych and Pi Auch, are loaded from
+  unversioned Git sources; Plannotator is the regular unversioned npm package.
+  Credentials, installed packages, and runtime state remain ignored.
 
 **`mcp/`:**
 - Purpose: Keep shared MCP server configuration separate from credentials.
@@ -73,8 +75,8 @@ them directly.
 **Shell entry points:** `profile` selects `shellrc`; `shellrc` establishes the
 interactive environment, aliases, and helper functions.
 
-**Pi supervisor:** `pi/settings.json` loads the Git-managed Pi Sych and Pi Auch
-packages; `pi/AGENTS.md` provides supervisor policy;
+**Pi supervisor:** `pi/settings.json` loads in-house Git packages and the
+regular npm Plannotator extension; `pi/AGENTS.md` provides supervisor policy;
 `pi/pi-sych/config.json` configures the workbench; and
 `pi/pi-sych/models.json` provides the user-ranked worker catalog.
 

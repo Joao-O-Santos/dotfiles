@@ -10,9 +10,10 @@
     "openai-codex/gpt-6-luna",
     "openai-codex/gpt-6.1-terra",
     "openai-codex/gpt-6.2-sol",
-    "openai-codex/gpt-6.3-astra",
+    "openai-codex/gpt-6.2-astra",
     "github-copilot/claude-haiku-5.5",
-    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "openai-codex/gpt-6.3-astra"
   ],
   "defaultTools": [
     "+codemode"
@@ -29,8 +30,9 @@
   },
   "defaultProjectTrust": "ask",
   "extensionChangelogVersions": {
-    "{\"source\":\"git:git@gitlab.com:Joao-O-Santos/pi-filler\",\"scope\":\"user\"}": "0.7.0",
-    "{\"source\":\"git:git@gitlab.com:Joao-O-Santos/pi-sych\",\"scope\":\"user\"}": "9.0.1"
+    "{\"source\":\"git:git@gitlab.com:Joao-O-Santos/pi-filler\",\"scope\":\"user\"}": "0.8.1",
+    "{\"source\":\"git:git@gitlab.com:Joao-O-Santos/pi-sych\",\"scope\":\"user\"}": "8.2.4",
+    "{\"source\":\"git:git@gitlab.com:Joao-O-Santos/pi-pew-pew\",\"scope\":\"user\"}": "0.6.1"
   },
   "notices": {
     "cacheMisses": true,

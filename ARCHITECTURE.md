@@ -10,8 +10,9 @@ application-native configuration, and a Pi Sych supervisor overlay.
   only shell and X11 entry files with `link_configs.sh`.
 - Keep reusable command-line behavior in `scripts/`; invoke scripts from
   `shellrc` aliases and functions rather than duplicating implementations.
-- Load Pi Sych and Pi Auch from npm through `pi/settings.json`; keep
-  credentials and runtime state outside tracked files.
+- Load in-house packages from unversioned Git sources and Plannotator from
+  its regular unversioned npm package; keep credentials and runtime state
+  outside tracked files.
 - Keep shared MCP configuration secret-free and load credentials only in the
   Pi child process.
 
@@ -78,7 +79,8 @@ application-native configuration, and a Pi Sych supervisor overlay.
 
 **Pi Sych workflow:**
 
-1. Pi loads `pi/settings.json`, including `npm:pi-sych` and `npm:pi-auch`.
+1. Pi loads `pi/settings.json`, including unversioned Git sources for
+   Pi Sych and other in-house packages and the regular npm Plannotator extension.
 2. Pi Sych reads `pi/pi-sych/config.json` for its worker, compaction, MCP,
    and review settings.
 3. The supervisor reads repository project state and applies
