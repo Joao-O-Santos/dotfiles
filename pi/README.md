@@ -1,9 +1,10 @@
 # Pi Sych private overlay
 
 This tracked, secret-free directory configures the local Pi supervisor. Pi
-loads Pi Sych for its workbench, Plannotator integration, and shared skills,
-plus Pi Auch for passive quota visibility. Do not configure Plannotator
-separately.
+loads Pi Sych for its workbench and shared skills, Pi Auch for passive quota
+visibility, and Plannotator as a separate Pi extension. Plannotator's Inbox is
+enabled in `$PLANNOTATOR_DATA_DIR/config.json` and is separate from Pi Sych's
+proposal inbox. On this machine `PLANNOTATOR_DATA_DIR` is `~/.cache/plannotator`.
 
 `AGENTS.md` holds the short personal context loaded by Pi. `STACK.md` records
 machine tools for tasks that need them. Project-specific conventions stay in
@@ -14,10 +15,7 @@ project files; the reusable writing and R defaults are in Pi Sych.
 and separate Pi configuration.
 
 Credentials, model stores, sessions, worker state, installed packages, and
-runtime artifacts remain ignored or outside Git. This machine loads Pi Sych
-from the local checkout at `~/hacks/pies/pi-sych`, so a fresh session can use
-local changes before they are published. To return to the Git-managed copy,
-replace the local source in `settings.json` with
-`git:git@gitlab.com:Joao-O-Santos/pi-sych`. Use
-`pi update --extensions --no-approve` for managed packages; it does not update
-the local checkout.
+runtime artifacts remain ignored or outside Git. This machine loads Pi Sych from the Git-managed package configured in
+`settings.json`. Use `pi update --extensions --no-approve` to update managed
+packages. The Plannotator CLI is installed system-wide by `plannotator-bin`;
+run `plannotator inbox` to open its local Inbox.

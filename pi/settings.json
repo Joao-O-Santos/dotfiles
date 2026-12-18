@@ -10,10 +10,9 @@
     "openai-codex/gpt-6-luna",
     "openai-codex/gpt-6.1-terra",
     "openai-codex/gpt-6.2-sol",
-    "openai-codex/gpt-6.2-astra",
+    "openai-codex/gpt-6.3-astra",
     "github-copilot/claude-haiku-5.5",
-    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
-    "openai-codex/gpt-6.3-astra"
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
   ],
   "defaultTools": [
     "+codemode"
@@ -22,7 +21,8 @@
     "git:git@gitlab.com:Joao-O-Santos/pi-sych",
     "git:git@gitlab.com:Joao-O-Santos/pi-auch",
     "git:git@gitlab.com:Joao-O-Santos/pi-pew-pew",
-    "git:git@gitlab.com:Joao-O-Santos/pi-filler"
+    "git:git@gitlab.com:Joao-O-Santos/pi-filler",
+    "npm:@plannotator/pi-extension"
   ],
   "markdown": {
     "mermaid": "streaming"
@@ -30,7 +30,7 @@
   "defaultProjectTrust": "ask",
   "extensionChangelogVersions": {
     "{\"source\":\"git:git@gitlab.com:Joao-O-Santos/pi-filler\",\"scope\":\"user\"}": "0.7.0",
-    "{\"source\":\"git:git@gitlab.com:Joao-O-Santos/pi-sych\",\"scope\":\"user\"}": "8.2.4"
+    "{\"source\":\"git:git@gitlab.com:Joao-O-Santos/pi-sych\",\"scope\":\"user\"}": "9.0.1"
   },
   "notices": {
     "cacheMisses": true,
