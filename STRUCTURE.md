@@ -7,10 +7,12 @@
 ├── R/                    # R startup configuration
 ├── LICENSES/             # License texts for tracked material
 ├── environment.d/        # Session environment configuration
-├── ghostty/              # Terminal emulator configuration
+├── kitty/                # Primary terminal configuration
+├── ghostty/              # Retained terminal fallback configuration
 ├── git/                  # Git configuration
 ├── i3/                   # Window-manager configuration
 ├── mcp/                  # Shared MCP configuration
+├── niri/                 # Niri Wayland desktop-session configuration
 ├── nvim/                 # Neovim, Quarto, and LSP setup
 ├── pandoc/               # DOCX style assets and Lua filters
 ├── pi/                   # Pi Sych supervisor overlay
@@ -42,6 +44,11 @@ them directly.
 - Contains: The MCP configuration and usage documentation.
 - Key files: `mcp/mcp.json`, `mcp/README.md`.
 
+**`niri/`:**
+- Purpose: Configure the Niri Wayland desktop session alongside the i3/Xorg fallback.
+- Contains: Output layout, workspace routing, keybindings, screenshot naming, and startup processes including Oniri's single-window maximize behavior.
+- Key files: `niri/config.kdl`.
+
 **`nvim/`:**
 - Purpose: Configure editing, Markdown/Quarto syntax, and standalone R LSP.
   Embedded R language-server support in Quarto/R Markdown is not configured.
@@ -57,9 +64,9 @@ them directly.
 
 **`scripts/`:**
 - Purpose: Provide reusable shell utilities and regression coverage.
-- Contains: Executable Bash commands and `test_*.sh` scripts.
+- Contains: Executable utilities and `test_*.sh` regression scripts.
 - Key files: `scripts/convert.sh`, `scripts/chkdrft.sh`,
-  `scripts/test_scripts.sh`, `scripts/test_apa_tables.sh`.
+  `scripts/test_scripts.sh`, and `scripts/test_apa_tables.sh`.
 
 ## Key File Locations
 

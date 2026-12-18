@@ -6,9 +6,11 @@ My dotfiles for the programs I use. Updated continuously since 2022.
 
 | Program | Config Files | Purpose |
 |--------|-------------|---------|
-| **ghostty** | `ghostty/config.ghostty` | Terminal emulator |
+| **kitty** | `kitty/kitty.conf` | Primary terminal emulator |
+| **ghostty** | `ghostty/config.ghostty` | Retained terminal fallback |
 | **zen** | `zen/profiles.ini`, `zen/installs.ini` | Browser (replaced firefox) |
-| **i3** | `i3/config` | Window manager |
+| **i3** | `i3/config` | X11 fallback session |
+| **Niri** | `niri/config.kdl` | Desktop Wayland session with Oniri single-window maximize; i3/Xorg remains available via `startx` |
 | **shell** | `shellrc`, `profile` | Shell config (bash) |
 | **git/GnuPG** | `git/config`, `scripts/exclude`, `gnupg/gpg-agent.conf` | Version control with GTK pinentry and GPG-backed SSH |
 | **nvim** | `nvim/init.vim` | Plugin-free text editor with Markdown, Quarto and R support |
@@ -19,7 +21,7 @@ My dotfiles for the programs I use. Updated continuously since 2022.
 | **xorg** | `xorg/xinitrc` | X11 init |
 | **wallpapers** | `wallpapers/` | Desktop backgrounds |
 | **pi** | `pi/*` | Pi Sych supervisor overlay, Pi Auch quota display, skills, and workbench preferences |
-| **scripts** | `scripts/*.sh` | Shell scripts (added to PATH via `shellrc`) |
+| **scripts** | `scripts/` | Utilities and regression tests |
 
 Pi Sych is the active workbench. Prior OpenCode configuration is no longer
 tracked or loaded; any retained remnants are private ignored state.
@@ -53,7 +55,7 @@ repository root.
 **Utilities:**
 - `backup.sh` — Tar backup; refuses to replace an existing `bp.tar` or `bp.tar.xz`
 - `f.sh` — Find files by name pattern (ripgrep wrapper)
-- `o.sh` — Open files with xdg-open
+- `o.sh` — Open PDFs in TDF, supported images in viu, and text in Neovim in the current terminal; open local HTML in the browser and delegate other files to xdg-open
 - `pull_all.sh` — Pull all git repositories under `$HOME`
 - `update-all.sh` — Update Arch, R, and Pi in sequence
 
@@ -162,12 +164,14 @@ an spdx license identifier.
 | `.gitignore`                  | CC0-1.0                      |
 | `README.md`                   | CC0-1.0                      |
 | `R/Rprofile`                  | GPL-2.0-only or GPL-3.0-only |
+| `kitty/kitty.conf`            | CC0-1.0                      |
 | `ghostty/config.ghostty`      | CC0-1.0                      |
 | `git/config`                  | CC0-1.0                      |
 | `i3/config`                   | BSD-3-Clause                 |
 | `link_configs.sh`             | CC0-1.0                      |
 | `mimeapps.list`               | CC0-1.0                      |
 | `mutt/muttrc`                 | CC0-1.0                      |
+| `niri/config.kdl`             | BSD-3-Clause                 |
 | `nvim/init.vim`               | CC0-1.0                      |
 | `pandoc/docx/word/styles.xml` | CC0-1.0                      |
 | `playlist.m3u`                | CC0-1.0                      |

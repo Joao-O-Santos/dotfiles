@@ -23,9 +23,23 @@ application-native configuration, and a Pi Sych supervisor overlay.
 - Location: `profile`, `shellrc`, and `link_configs.sh`.
 - Used by: Login and interactive Bash sessions.
 
+**Desktop sessions:**
+- Purpose: Keep the established i3/Xorg session available while configuring
+  Niri as the desktop Wayland session.
+- Location: `i3/`, `xorg/`, and `niri/config.kdl`.
+- Niri routes odd-numbered workspaces to DP-1 and even-numbered workspaces to
+  the portrait HDMI-A-2 output. DP-1 defaults to 50% columns; the portrait
+  output defaults to full-width columns. Oniri maximizes a lone window and
+  restores tiling when another opens; portrait workspaces use native Niri
+  columns and Kitty panes, without a custom helper.
+- Screenshot files go directly into the home directory with a timestamped
+  filename. The playback volume keys target the CX31993 DAC's ALSA PCM
+  control; mute remains on the PulseAudio-compatible interface. Screen-sharing
+  portal integration has not been configured or verified.
+
 **Application configuration:**
-- Purpose: Configure desktop, terminal, browser, mail, Git, R, Neovim,
-  Pandoc, and related applications.
+- Purpose: Configure terminal, browser, mail, Git, R, Neovim, Pandoc, and
+  related applications.
 - Location: Program-specific directories at the repository root.
 - Used by: Each application's normal startup path.
 
