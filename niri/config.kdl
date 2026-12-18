@@ -95,6 +95,12 @@ layout {
     }
 }
 
+// Make GTK pinentry dialogs float above tiled applications.
+window-rule {
+    match app-id=r#"(?i).*pinentry.*"#
+    open-floating true
+}
+
 // Keep the desktop bar-free. Niri owns these helper processes for this session.
 // Oniri maximizes a lone window and restores tiling when another opens.
 spawn-at-startup "swaybg" "-i" "/home/random_user/.config/wallpapers/wallpaper" "-m" "center" "-c" "ffffff"
@@ -235,7 +241,7 @@ binds {
     // Adjust the CX31993 DAC's ALSA PCM hardware volume directly.
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "amixer -c AUDIO sset PCM 1%+"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "amixer -c AUDIO sset PCM 1%-"; }
-    XF86AudioMute allow-when-locked=true { spawn-sh "pactl set-sink-mute @DEFAULT_SINK@ toggle"; }
+    XF86AudioMute allow-when-locked=true { spawn-sh "amixer -c AUDIO sset PCM toggle"; }
     XF86AudioMicMute allow-when-locked=true { spawn-sh "pactl set-source-mute @DEFAULT_SOURCE@ toggle"; }
 
     // Niri-native screenshots replace the X11-only ffmpeg x11grab shortcut.
