@@ -83,15 +83,8 @@ fi
 # This is set in ./i3/config but sometimes overwritten after using `yay`
 alias kbd="setxkbmap -option caps:swapescape -layout 'us,pt' -variant 'altgr-intl,' -option 'grp:alt_shift_toggle'"
 
-# Short command names delegate to their maintained scripts.
-f() { "$XDG_CONFIG_HOME/scripts/f.sh" "$@"; }
-o() { "$XDG_CONFIG_HOME/scripts/o.sh" "$@"; }
-pull_all() { "$XDG_CONFIG_HOME/scripts/pull_all.sh" "$@"; }
-toc() { "$XDG_CONFIG_HOME/scripts/toc.sh" "$@"; }
-tso() { "$XDG_CONFIG_HOME/scripts/tso.sh" "$@"; }
-chkdrft() { "$XDG_CONFIG_HOME/scripts/chkdrft.sh" "$@"; }
-
-# Compatibility names for the consolidated document-conversion script.
-tmd() { "${XDG_CONFIG_HOME:-$HOME/.config}/scripts/convert.sh" md "$@"; }
-tpres() { "${XDG_CONFIG_HOME:-$HOME/.config}/scripts/convert.sh" html "$@"; }
-tdx() { "${XDG_CONFIG_HOME:-$HOME/.config}/scripts/convert.sh" docx "$@"; }
+# Executable scripts in scripts/ are available directly through PATH.
+# Keep only short format commands for the general converter.
+tmd() { command convert.sh md "$@"; }
+tpres() { command convert.sh html "$@"; }
+tdx() { command convert.sh docx "$@"; }

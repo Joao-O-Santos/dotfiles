@@ -8,8 +8,9 @@ application-native configuration, and a Pi Sych supervisor overlay.
 **Key characteristics:**
 - Keep application configuration in its program-specific directory and link
   only shell and X11 entry files with `link_configs.sh`.
-- Keep reusable command-line behavior in `scripts/`; invoke scripts from
-  `shellrc` aliases and functions rather than duplicating implementations.
+- Keep reusable command-line behavior in executable scripts under `scripts/`,
+  which is on `PATH`; reserve `shellrc` functions for thin shortcuts to a
+  general command, such as the document-conversion format shorthands.
 - Load in-house packages from unversioned Git sources and Plannotator from
   its regular unversioned npm package; keep credentials and runtime state
   outside tracked files.

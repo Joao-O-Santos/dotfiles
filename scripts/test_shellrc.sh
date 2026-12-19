@@ -15,19 +15,29 @@ printf '# Example\n\nSome text.\n' > "$tmp_home/draft with spaces.md"
 HOME="$tmp_home" bash --noprofile --norc -e -c '
     source "$1"
 
-    # Keep the established commands and reject the retired duplicate.
-    for name in f o pull_all toc tso tdx tmd tpres chkdrft; do
-        command -v "$name" >/dev/null || { echo "Missing command: $name" >&2; exit 1; }
+    # Standalone scripts are available by their filenames through PATH.
+    for name in f.sh o.sh pull_all.sh toc.sh tso.sh chkdrft.sh; do
+        command -v "$name" >/dev/null || { echo "Missing script in PATH: $name" >&2; exit 1; }
+    done
+    # Keep only the conversion shorthands as shell functions.
+    for name in tmd tpres tdx; do
+        declare -F "$name" >/dev/null || { echo "Missing shortcut: $name" >&2; exit 1; }
+    done
+    for name in f o pull_all toc tso chkdrft; do
+        if declare -F "$name" >/dev/null; then
+            echo "Unnecessary wrapper function remains: $name" >&2
+            exit 1
+        fi
     done
     if command -v twrd >/dev/null; then
         echo "Retired command twrd is still available" >&2
         exit 1
     fi
 
-    chkdrft "$2" >/dev/null
-    toc "$2" >/dev/null
-    if toc "$2.missing" >/dev/null 2>&1; then
-        echo "toc accepted a missing file" >&2
+    chkdrft.sh "$2" >/dev/null
+    toc.sh "$2" >/dev/null
+    if toc.sh "$2.missing" >/dev/null 2>&1; then
+        echo "toc.sh accepted a missing file" >&2
         exit 1
     fi
     if command -v pandoc >/dev/null; then
