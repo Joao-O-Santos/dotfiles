@@ -16,14 +16,14 @@ if [[ $# != 1 ]]; then
 fi
 
 if [[ $audio == true ]]; then
-    wf-recorder -r 60 -c rawvideo -x yuv420p -m nut -f /dev/stdout |
+    wf-recorder -o DP-1 -r 60 -c rawvideo -x yuv420p -m nut -f /dev/stdout |
         ffmpeg -f nut -i pipe:0 \
             -f alsa -i default:2 \
             -c:a aac -c:v libx264 -preset slow \
             -movflags faststart -profile:v baseline -pix_fmt yuv420p \
             -ss 00:03 "$1"
 else
-    wf-recorder -r 60 -c rawvideo -x yuv420p -m nut -f /dev/stdout |
+    wf-recorder -o DP-1 -r 60 -c rawvideo -x yuv420p -m nut -f /dev/stdout |
         ffmpeg -f nut -i pipe:0 \
             -c:v libx264 -preset slow \
             -movflags faststart -profile:v baseline -pix_fmt yuv420p \
