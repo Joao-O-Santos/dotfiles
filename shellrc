@@ -65,17 +65,6 @@ if [[ -f "$HOME/.config/dir_aliases.sh" ]]; then
 fi
 # Create alias for custom (long) commands that don't need a function
 alias radio="mpv --loop-playlist --no-audio-display $XDG_CONFIG_HOME/playlist.m3u"
-alias record="ffmpeg -video_size 2560x1440 -framerate 60 \
-                     -f x11grab -thread_queue_size 1024 -i :0.0 \
-                     -f alsa -thread_queue_size 1024 -i default:2 \
-                     -c:a aac -c:v libx264 -preset slow \
-                     -movflags faststart -profile:v baseline -pix_fmt yuv420p \
-                     -ss 00:03"
-alias record_no_audio="ffmpeg -video_size 2560x1440 -framerate 60 \
-                       -f x11grab -thread_queue_size 1024 -i :0.0 \
-                       -c:v libx264 -preset slow \
-                       -movflags faststart -profile:v baseline -pix_fmt yuv420p \
-                       -ss 00:03"
 # TDF's fullscreen mode hides its top and bottom metadata bars to maximize the page.
 alias tdf='tdf --fullscreen'
 # This is set in ./i3/config but sometimes overwritten after using `yay`

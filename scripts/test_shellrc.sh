@@ -19,6 +19,10 @@ HOME="$tmp_home" bash --noprofile --norc -e -c '
     for name in f.sh o.sh pull_all.sh toc.sh tso.sh chkdrft.sh; do
         command -v "$name" >/dev/null || { echo "Missing script in PATH: $name" >&2; exit 1; }
     done
+    if alias record >/dev/null 2>&1 || alias record_no_audio >/dev/null 2>&1; then
+        echo "Recording scripts should be called directly, without aliases" >&2
+        exit 1
+    fi
     alias tdf | grep -q "tdf --fullscreen" || { echo "Wrong tdf alias" >&2; exit 1; }
     # Keep only the conversion shorthands as shell functions.
     for name in tmd tpres tdx; do
