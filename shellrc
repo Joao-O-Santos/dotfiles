@@ -77,9 +77,7 @@ alias record_no_audio="ffmpeg -video_size 2560x1440 -framerate 60 \
                        -movflags faststart -profile:v baseline -pix_fmt yuv420p \
                        -ss 00:03"
 # TDF's fullscreen mode hides its top and bottom metadata bars to maximize the page.
-if command -v tdf >/dev/null 2>&1; then
-    alias tdf='command tdf --fullscreen'
-fi
+alias tdf='tdf --fullscreen'
 # This is set in ./i3/config but sometimes overwritten after using `yay`
 alias kbd="setxkbmap -option caps:swapescape -layout 'us,pt' -variant 'altgr-intl,' -option 'grp:alt_shift_toggle'"
 
